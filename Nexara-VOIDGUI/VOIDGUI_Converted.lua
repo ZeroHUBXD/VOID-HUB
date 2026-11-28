@@ -5156,6 +5156,15 @@ local function CreateNexaraCustomUI(ctx)
             if type(fn) == "function" then BitUI = fn() end
         end
     end
+    if not BitUI and type(game) == "userdata" then
+        local ok, remoteSource = pcall(function()
+            return game:HttpGet("https://raw.githubusercontent.com/ZeroHUBXD/VOID-HUB/main/Nexara-VOIDGUI/VOIDGUI_Library.lua")
+        end)
+        if ok and type(remoteSource) == "string" and #remoteSource > 1000 and type(loadstring) == "function" then
+            local fn = loadstring(remoteSource)
+            if type(fn) == "function" then BitUI = fn() end
+        end
+    end
     if not BitUI or type(BitUI.CreateWindow) ~= "function" then
         error("VOIDGUI_Library.lua was not found or could not be loaded", 0)
     end
