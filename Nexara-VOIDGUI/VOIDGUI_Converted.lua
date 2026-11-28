@@ -5186,8 +5186,12 @@ local function CreateNexaraCustomUI(ctx)
         WindowObj.Tabs[pageKey] = t
         return t
     end
+    local unpackArgs = table.unpack or unpack
     local function makeControl(box, method, ...)
-        local ok, result = pcall(function() return box[method](box, ...) end)
+        local args = { ... }
+        local ok, result = pcall(function()
+            return box[method](box, unpackArgs(args))
+        end)
         return ok and result or { Set=function() end, Get=function() return nil end }
     end
     local function bridgeModule(box, module)
