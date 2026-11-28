@@ -228,6 +228,7 @@ do
     end
     if not uiCode then
         local urls = {
+            "https://raw.githubusercontent.com/ZeroHUBXD/VOID-HUB/main/Nexara-VOIDGUI/VOIDGUI_Converted.lua",
             "https://raw.githubusercontent.com/Kaia-Zero/VOID/refs/heads/main/Library/New%20Ui%20nexara.lua",
             "", -- https://raw.githubusercontent.com/NexaraScripting/UI/main/New%20Ui%20nexara
             "", -- https://cdn.jsdelivr.net/gh/NexaraScripting/UI@main/New%20Ui%20nexara
