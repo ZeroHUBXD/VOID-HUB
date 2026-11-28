@@ -227,6 +227,16 @@ do
         end
     end
     if not uiCode then
+        local preloaded = rawget(_G, "Nexara_VoidUI_Source")
+        if not preloaded and type(getgenv) == "function" then
+            local gv = getgenv()
+            preloaded = gv and gv.Nexara_VoidUI_Source
+        end
+        if type(preloaded) == "string" and #preloaded > 500 and preloaded:find("CreateNexaraCustomUI", 1, true) then
+            uiCode = preloaded
+        end
+    end
+    if not uiCode then
         local urls = {
             "https://raw.githubusercontent.com/ZeroHUBXD/VOID-HUB/main/Nexara-VOIDGUI/VOIDGUI_Converted.lua",
             "https://raw.githubusercontent.com/Kaia-Zero/VOID/refs/heads/main/Library/New%20Ui%20nexara.lua",
